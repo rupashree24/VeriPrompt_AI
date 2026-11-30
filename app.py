@@ -1,41 +1,163 @@
 import json
 from pathlib import Path
-import streamlit as st
+
 import pandas as pd
+import streamlit as st
+
+from benchmark import run as run_benchmark
 from main import Engine
+from modules.preprocessing import create_chunks, load_documents
 from modules.prompts import STRATEGIES
-from benchmark import run
-st.set_page_config(page_title='VeriPrompt AI',layout='wide'); st.title('VeriPrompt AI'); st.caption('Claim-level fact checking and prompt evaluation')
-demo=st.sidebar.checkbox('Offline fixture mode',True); folder=st.sidebar.text_input('Corpus directory','data/documents')
+
+
+st.set_page_config(page_title="VeriPrompt AI", layout="wide")
+st.title("VeriPrompt AI")
+st.caption("Claim-level fact checking and prompt evaluation")
+
+with st.sidebar:
+    demo = st.checkbox("Offline fixture mode", value=True)
+    folder = st.text_input("Corpus directory", "data/documents")
+    page = st.radio("Page", ["Knowledge base", "Fact checker", "Prompt comparison", "Evaluation analytics"])
+
+
 @st.cache_resource
-def engine(demo,folder): return Engine(demo,folder)
-page=st.sidebar.radio('Page',['Knowledge base','Fact checker','Prompt comparison','Evaluation analytics'])
-if demo: st.warning('Offline mode uses a fixed answer, lexical retrieval and limited rule checks. Not an LLM experiment.')
+def engine(demo_mode: bool, folder_path: str):
+    return Engine(demo_mode, folder_path)
+
+
+def corpus_valid(folder_path: str) -> bool:
+    path = Path(folder_path)
+    if not path.exists() or not path.is_dir():
+        st.error(f"Corpus directory not found: `{folder_path}`")
+        return False
+    supported = [p for p in path.iterdir() if p.is_file() and p.suffix.lower() in {".txt", ".md", ".pdf"}]
+    if not supported:
+        st.error(f"No .txt, .md, or .pdf documents found in `{folder_path}`")
+        return False
+    return True
+
+
+if demo:
+    st.info("Offline fixture mode: local retrieval and rule-based verification are enabled. It does not call an LLM.")
+
+if not corpus_valid(folder):
+    st.stop()
+
 try:
-    if page=='Knowledge base':
-        from modules.preprocessing import load_documents,create_chunks
-        chunks=create_chunks(load_documents(folder)); st.write(f'{len(chunks)} chunks'); st.dataframe(chunks)
-        if st.button('Reload corpus'): st.cache_resource.clear(); st.rerun()
-    elif page=='Fact checker':
-        q=st.text_input('Question','What is AES?'); strategy=st.selectbox('Strategy',STRATEGIES); custom=st.text_area('Optional answer to verify (offline: one claim per line)')
-        if st.button('Verify'):
-            r=engine(demo,folder).run(q,strategy,custom or None); st.write(r['answer']); m=r['metrics']; cols=st.columns(3)
-            for col,key in zip(cols,['faithfulness','hallucination','claim_count']): col.metric(key,m[key])
-            for c in r['claims']:
-                with st.expander(f"{c['label']}: {c['claim']}"):
-                    st.write('Citation valid:',c['citation_valid']); st.write('Conflicting evidence:',c['conflict']); st.dataframe(c['evidence'])
+    if page == "Knowledge base":
+        chunks = create_chunks(load_documents(folder))
+        st.subheader("Knowledge base")
+        st.write(f"{len(chunks)} indexed chunks")
+        st.dataframe(chunks, use_container_width=True)
+        if st.button("Reload corpus"):
+            st.cache_resource.clear()
+            st.rerun()
+
+    elif page == "Fact checker":
+        st.subheader("Fact checker")
+        question = st.text_input("Question", "What is AES?")
+        strategy = st.selectbox("Strategy", STRATEGIES)
+        custom = st.text_area(
+            "Optional answer to verify (one claim per line)",
+            placeholder="AES uses a 128-bit block size.",
+        )
+
+        if st.button("Verify", type="primary"):
+            result = engine(demo, folder).run(question, strategy, custom or None)
+            st.markdown("### Answer")
+            st.write(result["answer"])
+
+            m = result["metrics"]
+            cols = st.columns(3)
+            cols[0].metric("Faithfulness", f"{m['faithfulness']:.1f}%" if m["faithfulness"] is not None else "N/A")
+            cols[1].metric("Hallucination", f"{m['hallucination']:.1f}%" if m["hallucination"] is not None else "N/A")
+            cols[2].metric("Claim count", m["claim_count"])
+
+            if not result["claims"]:
+                st.warning("No factual claims were extracted.")
+            for claim in result["claims"]:
+                with st.expander(f"{claim['label']}: {claim['claim']}"):
+                    st.write("Citation valid:", claim["citation_valid"])
+                    st.write("Conflicting evidence:", claim["conflict"])
+                    st.dataframe(claim["evidence"], use_container_width=True)
             st.json(m)
-    elif page=='Prompt comparison':
-        q=st.text_input('Question','What is AES?')
-        if st.button('Compare six strategies',disabled=demo):
-            results=[engine(False,folder).run(q,s) for s in STRATEGIES]; df=pd.DataFrame([dict(strategy=r['strategy'],**r['metrics']) for r in results]); st.dataframe(df); st.bar_chart(df.set_index('strategy')[['faithfulness','hallucination']]); st.json(results)
+
+    elif page == "Prompt comparison":
+        st.subheader("Prompt comparison")
+        question = st.text_input("Question", "What is AES?")
+        compare_label = "Compare six strategies"
+
+        if st.button(compare_label, type="primary"):
+            if demo:
+                results = [engine(True, folder).run(question, strategy) for strategy in STRATEGIES]
+            else:
+                results = [engine(False, folder).run(question, strategy) for strategy in STRATEGIES]
+
+            df = pd.DataFrame([
+                {
+                    "strategy": result["strategy"],
+                    **result["metrics"],
+                    "answer_preview": str(result["answer"]).replace("\n", " ")[:160],
+                }
+                for result in results
+            ])
+            st.dataframe(df, use_container_width=True)
+            chart_df = df.set_index("strategy")[["faithfulness", "hallucination"]]
+            st.bar_chart(chart_df)
+            with st.expander("Full results"):
+                st.json(results)
+
     else:
-        if st.button('Evaluate verifier'): st.json(engine(demo,folder).benchmark_verifier(json.loads(Path('data/ground_truth.json').read_text())))
-        if st.button('Run starter benchmark',disabled=demo):
-            df,details=run(engine(False,folder),json.loads(Path('data/questions.json').read_text())); st.session_state['results']=df
-        if 'results' in st.session_state: df=st.session_state['results']
-        elif Path('results/evaluation_results.csv').exists(): df=pd.read_csv('results/evaluation_results.csv')
-        else: df=None
+        st.subheader("Evaluation analytics")
+
+        if st.button("Evaluate verifier"):
+            ground_truth = json.loads(Path("data/ground_truth.json").read_text(encoding="utf-8"))
+            st.json(engine(demo, folder).benchmark_verifier(ground_truth))
+
+        if st.button("Run starter benchmark", type="primary"):
+            questions = json.loads(Path("data/questions.json").read_text(encoding="utf-8"))
+            if demo:
+                rows = []
+                details = []
+                app_engine = engine(True, folder)
+                for question in questions:
+                    for strategy in STRATEGIES:
+                        result = app_engine.run(
+                            question["question"],
+                            strategy,
+                            references=question["reference_claims"],
+                        )
+                        details.append(result)
+                        rows.append({
+                            "id": question["id"],
+                            "strategy": strategy,
+                            "repeat": 0,
+                            "answerable": question["answerable"],
+                            **result["metrics"],
+                        })
+                df = pd.DataFrame(rows)
+                st.session_state["results"] = df
+                st.session_state["details"] = details
+            else:
+                df, details = run_benchmark(engine(False, folder), questions)
+                st.session_state["results"] = df
+                st.session_state["details"] = details
+
+        df = st.session_state.get("results")
+        if df is None:
+            saved = Path("results/evaluation_results.csv")
+            if saved.exists():
+                df = pd.read_csv(saved)
+
         if df is not None:
-            st.dataframe(df); st.bar_chart(df.groupby('strategy')[['faithfulness','hallucination']].mean()); st.download_button('Download CSV',df.to_csv(index=False),'evaluation_results.csv')
-except Exception as e: st.error(str(e))
+            st.dataframe(df, use_container_width=True)
+            if "strategy" in df.columns:
+                st.bar_chart(df.groupby("strategy")[["faithfulness", "hallucination"]].mean())
+            st.download_button(
+                "Download CSV",
+                df.to_csv(index=False).encode("utf-8"),
+                "evaluation_results.csv",
+                "text/csv",
+            )
+except Exception as exc:
+    st.error(f"The dashboard encountered an error: {exc}")
