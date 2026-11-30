@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scheme Overview</title>
+    <link href="/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="/Content/MvcGrid/mvc-grid.css" rel="stylesheet" />
+    <link href="/Content/bootstrap-table.min.css" rel="stylesheet" />
+    <link href="/Content/fontawesome/css/all.min.css" rel="stylesheet" />
+    <link href="/Content/SiteNew.css" rel="stylesheet" />
+    <link href="/Content/font/OpenSans.css" rel="stylesheet" />
+    <link href="/Content/font/Merriweather.css" rel="stylesheet" />
+
+
+    
+
+    
+</head>
+<body>
+
+    <section class="header">
+        <!-- News Ticker -->
+<section class="news-ticker d-flex">
+    <div class="w-100">
+        <div class="bg-ticker news-banner ">
+            <button class="btn btn-danger btn-sm fixed-button mt-1 ms-3 me-1 mb-1">Update</button>
+         <div class="scroll-container w-100">
+             <div class="text-dark scroll-text  mb-0" style="display:inline-block; white-space:nowrap; animation: scroll-left 26s linear infinite;">
+                 <!--Welcome to the Agri Infra Portal — Empowering farmers with infrastructure support under the Agriculture Infrastructure Fund.-->
+                 
+                 The Agriculture Infrastructure Fund (AIF) Scheme permits convergence with various Central and State Government schemes, including MIDH, PMFME, SMAM, GOBAR-Dhan, PMKSY, AMI, PACS as MSC, RKVY, PMEGP, and PM-KUSUM (Components A, B & C), for only eligible projects/assets and beneficiaries as per the AIF Scheme Guidelines.
+             </div>
+ </div>
+        </div>
+    </div>
+</section>
+
+<!-- Header1 (Government Logo, Site Name, Language, Accessibility) -->
+<header class="header1 container-fluid d-flex flex-wrap justify-content-between my-2 px-3">
+
+    <div class="logo-and-site  d-flex flex-nowrap align-items-center justify-content-center  mb-2 mb-md-0">
+        <div class="d-flex px-1 ">
+            <img src="/Content/images/emblem.svg" alt="emblem" />
+            <div class="site ms-1 col-xl-12 px-1 px-xl-0">
+                <p class="mb-0 bhashini-skip-translation">भारत सरकार</p>
+                <p class="mb-0 goi bhashini-skip-translation">Government of India</p>
+            </div>
+        </div>
+        <div class="vertical-line d-none d-lg-block ms-xl-1 my-xxl-4"></div>
+        <div class="site ms-xl-2 ms-md-2">
+            <p class="mb-0 bhashini-skip-translation">कृषि एवं किसान कल्याण मंत्रालय</p>
+            <p class="mb-0 goi bhashini-skip-translation">Agricultural & Farmers Welfare Department</p>
+        </div>
+
+
+    </div>
+
+    <div class="other-options d-flex flex-row  align-items-center justify-content-stretch ">
+        <img class="me-1" src="/Content/images/azadi.svg" alt="" />
+        <a href="#maincontent" class="mb-0 me-1">Skip to main content</a>
+        <div class="d-flex flex-row text-nowrap">
+            <p id="decrease-font" class="a11y mb-0 me-1 p-1">-A</p>
+            <p id="reset-font" class="a11y mb-0 me-1 p-1">A</p>
+            <p id="increase-font" class="a11y mb-0 me-1 p-1">+A</p>
+        </div>
+       <div class="bhashini-plugin-container"></div>
+        <div class="bhashini-accessibility-bar" style="display: none;"></div>
+    </div>
+<style>
+
+    .bhashini-plugin-container > div:nth-child(2)
+    Specificity: (0,2,1) {
+        display: inline !important;
+    }
+</style>
+</header>
+
+<!-- Main Header (Site Logo, Name, Search, Publications Link, Login Popup) -->
+<header id="main-header" class="header2 d-flex ">
+    <div class="gif-aif row justify-content-between col-12">
+        <div class="left-side-header2 d-flex flex-row col-sm-8  col-lg-8 col-xl-6 ">
+            <img class="aif-logo" src="/Content/images/AIFRound_3yr.gif" alt="" />
+
+            <div class="aif-text text-center d-flex flex-column align-items-start justify-content-center">
+                <p class="mb-0 aif-text-eng text-uppercase bhashini-skip-translation">
+                    Agriculture Infrastructure Fund
+                </p>
+                <p class="mb-0 bhashini-skip-translation">कृषि अवसंरचना कोष</p>
+            </div>
+        </div>
+        <div class="right-side-header2 d-flex width-for-right-side  col-lg-4 flex-column align-items-end justify-content-center col-sm-4 col-xl-6 ">
+            <div class="aif-right-section search-wrapper position-relative custom-width search-input">
+                <input type="text"
+                       class=" form-control w-100 w-sm-25 w-md-50 w-lg-25  small border-info  rounded-pill pe-1"
+                       placeholder="Search" />
+                <i class="fa fa-search position-absolute text-dark small custom-center-vertical search-icon p-1 "></i>
+            </div>
+            <div class="monthly-publication-section d-flex my-2 me-2">
+                <a href="/Home/Publication">
+                    <div class="transparent-button">
+                        <img src="/Content/images/Layer_1.svg" alt="" />
+                        <span class=" d-sm-none d-lg-flex text-wrap">Monthly Publication</span>
+                    </div>
+                </a>
+                
+            <a href="/Home/DashboardGeoTag">
+                <div class=" transparent-button separator-green pe-3">
+                    <img src="/Content/images/location.svg" alt="" />
+                    <span class="d-sm-none text-wrap d-lg-flex" >Geo Tagged Dashboard</span>
+                </div>
+
+
+            </a>
+            <a  href="/Home/Login">
+                <div class="transparent-button">
+                    <img src="/Content/images/login.svg" alt="" />
+                    <span class="d-sm-none text-wrap d-lg-flex">Login</span>
+                </div>
+
+            </a>
+                
+            </div>
+        </div>
+    </div>
+</header>
+
+
+    </section>
+
+    <!-- Navigation Bar -->
+    <section class="nav-section d-flex">
+        <nav class="navbar navbar-expand-md navbar-dark nav-bg flex-fill w-100">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav nav-pill me-auto flex-wrap align-content-stretch">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="/">Home <span class="visually-hidden">(current)</span></a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">About Scheme</a>
+                        <div class="dropdown-menu nav-bg">
+                            <a class="dropdown-item nav-link" href="/Home/SchemeOverview">Scheme Overview</a>
+                            <a class="dropdown-item nav-link" href="/Home/Objectives">Scheme Objective</a>
+                            <a class="dropdown-item nav-link" href="/Home/MainFeatures">Key Features</a>
+                            <a class="dropdown-item nav-link" href="/Home/FundAllocation">Fund Allocation</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Eligibility</a>
+                        <div class="dropdown-menu nav-bg">
+                            <a class="dropdown-item nav-link" href="/Home/WhoCanApply">Who Can Apply</a>
+                            <a class="dropdown-item nav-link" href="/Home/EligibleProjects">Eligible Project</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Beneficiary Corner</a>
+                        <div class="dropdown-menu nav-bg">
+                            <a class="dropdown-item nav-link" href="/Home/BeneficiaryRegistration">Register as Beneficiary</a>
+                            <a class="dropdown-item nav-link" href="/Home/RecoverBeneficiaryId">Recover Beneficiary ID</a>
+                            <a class="dropdown-item nav-link" href="/Home/BenefitsUnderOtherScheme">Convergence with Other Schemes</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Lending Institutions</a>
+                        <div class="dropdown-menu nav-bg">
+                            <a class="dropdown-item nav-link" href="/Home/EligibleLendingInstitutions">Eligible Institutions</a>
+                            <a class="dropdown-item nav-link" href="/Home/InterestRate">Interest Rates</a>
+                            <a class="dropdown-item nav-link" href="/Home/Jurisdiction">Jurisdiction</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Scheme Monitoring</a>
+                        <div class="dropdown-menu nav-bg">
+                            <a class="dropdown-item nav-link" href="/Home/Dashboard">Scheme Dashboard</a>
+                            <a class="dropdown-item nav-link" href="/MISReports/SanctionedStateDistrictProjectTypeMISReport">Sanctioned State And District Wise (MIS)</a>
+                            <a class="dropdown-item nav-link" href="/Home/DashboardGeoTag">Geo-Tagged Dashboard</a>
+                            <a class="dropdown-item nav-link" href="/MISReports/GeoTagProgress">Geo-Tagged Progress (MIS)</a>
+                            
+                            <a class="dropdown-item nav-link" href="/Home/SchemeMonitoring">Monitoring Committees</a>
+                            <a class="dropdown-item nav-link" href="/Home/MISReport">MIS Report</a>
+                            <a class="dropdown-item nav-link" href="/MISReports/SanctionedLendingInstitutionLendingInstitutionBranchMISReport">Sanctioned Lending Institution Branch Wise (MIS)</a>
+                            <a class="dropdown-item nav-link" href="/MISReports/SanctionedLIStateDistrictMISReport">Sanctioned Lending Institution State Wise (MIS)</a>
+                            <a class="dropdown-item nav-link" href="/Home/FinancialYearWiseReports">Financial Year Wise (MIS)</a>
+                            <a class="dropdown-item nav-link" href="/Claim/ClaimReleaseReport">Claim Released by Ministry</a>
+                            <a class="dropdown-item nav-link" href="/MISReports/DDYMISReport">PM DDY State and District Wise Mis Report</a>
+
+
+
+
+
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Resources</a>
+                        <div class="dropdown-menu nav-bg">
+                            <a class="dropdown-item nav-link" href="/Content/DocAttachment/FINALSchemeGuidelinesAIF.pdf" target="_blank">Scheme SOP</a>
+                            <a class="dropdown-item nav-link" href="/Home/Circulars">Circulars</a>
+                            <a class="dropdown-item nav-link" href="/Home/CheckList">Document Checklists</a>
+
+                            <a class="dropdown-item nav-link" href="/Home/ModelDPR">DPR Samples & Templates</a>
+                            <a class="dropdown-item nav-link" href="/Home/Presentation">Presentations</a>
+                            <a class="dropdown-item nav-link" href="/Home/TutorialVideos">Video Tutorials</a>
+                            <a class="dropdown-item nav-link" href="https://play.google.com/store/apps/details?id=com.agri.krishimapper" target="_blank">Krishi Mapper App (Android)</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Assistance</a>
+                        <div class="dropdown-menu nav-bg">
+                            <a class="dropdown-item nav-link" href="/Home/FAQs">FAQs</a>
+                            <a class="dropdown-item nav-link" href="/Home/Help">Help</a>
+                            <a class="dropdown-item nav-link" href="/Home/Login">Support</a>
+                        </div>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Claim/EMICalculator">Benefit Calculator</a>
+                    </li>
+
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Home/Announcement">Announcement</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Beneficiary/AIF_Feedback">AIF FeedBack</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Home/ContactUs">Contact Us</a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Home/Login">Login</a>
+                    </li>
+                </ul>
+            </div>
+
+
+
+
+        </nav>
+    </section>
+
+    <!-- Fixed-floating Social Icons -->
+    <aside class="social nav flex-column position-fixed">
+        <a class="twitter mb-2" href="https://twitter.com/AgriInfraFund">         <i class="icon-circle rounded-circle text-center fa fa-2x fa-x-twitter bg-info">  <img src="/Content/images/Twiiter_Icon.svg" class="icon-circle"></i><b class="mx-2">Twitter</b></a>
+        <a class="facebook mb-2" href="https://www.facebook.com/Agriinfrafund/">   <i class="icon-circle rounded-circle text-center fa fa-2x fa-x-facebook bg-primary"><img src="/Content/SocialMedia/Facebook.svg" class="icon-circle"></i><b class="mx-2">Facebook</b></a>
+        <a class="linkedin mb-2" href="https://www.linkedin.com/in/agriinfrafund/"><i class="icon-circle rounded-circle text-center fa fa-2x fa-x-linkedin bg-primary "><img src="/Content/SocialMedia/LinkedIn.svg" class="icon-circle"></i><b class="mx-2">LinkedIn</b></a>
+        <a class="instagram mb-2" href="https://www.instagram.com/agriinfrafund/">  <i class="icon-circle rounded-circle text-center fa fa-2x fa-x-instagram bg-danger "><img src="/Content/images/instagram_icon.png" class="icon-circle"></i><b class="mx-2">Instagram</b></a>
+        <a class="instagram mb-2" href="/Documents/Publication/F6C603BB1D8D4ADBB655D346C6A46E65.pdf">  <i class="icon-circle rounded-circle text-center fa fa-2x fa-x-instagram bg-light border border-danger"><img src="/Content/images/Layer_1.svg" class="icon-circle p-2"></i><b class="ms-2">Publication</b></a>
+    </aside>
+    <section>
+        <div class="container-fluid ps-0 pe-0">
+            <div id="body">
+                
+                <section class="clear-fix">
+                    
+
+
+<div class="container">
+    <div class="row mt-4 mb-5">
+        <div class="col-lg-6 col-xl-8">
+            <div class="card ">
+                <div class="card-header card-header-green ">
+                    <h3 class="mb-0">  Scheme Overview</h3>
+                </div>
+                <div class="card-body">
+                    <p class="text-justify">
+                        The role of infrastructure is crucial for agriculture development and for taking the production dynamics to the next level. It is only through the development of infrastructure, especially at the post harvest stage that the produce can be optimally utilized with opportunity for value addition and fair deal for the farmers. Development of such infrastructure shall also address the vagaries of nature, the regional disparities, development of human resource and realization of full potential of our limited land resource.
+                    </p>
+                    <p class="text-justify">
+                        In view of above, the Hon’ble Finance Minister announced on 15.05.2020, 1 lakh crore Agri Infrastructure Fund for farm-gate infrastructure for farmers. Financing facility of Rs. 1,00,000 crore will be provided for funding Agriculture Infrastructure Projects at farm-gate &amp; aggregation points (Primary Agricultural Cooperative Societies, Farmers Producer Organizations, Agriculture entrepreneurs, Start-ups, etc.). Impetus for development of farm gate &amp; aggregation point, affordable and financially viable Post Harvest Management infrastructure.
+                    </p>
+                    <p class="text-justify">
+                        Accordingly, DA&amp;FW has formulated the Central Sector Scheme to mobilize a medium - long term debt financing facility for investment in viable projects relating to postharvest management Infrastructure and community farming assets through incentives and financial support.
+                    </p>
+                    <p class="text-justify">
+                        Subsequently, in the budget announcement made on 01.02.2021, it was decided to extend the benefit of the scheme to APMCs. Accordingly, modifications in the scheme were carried out with the approval of Cabinet to make it more inclusive.
+                    </p>
+                    <p class="text-justify">
+                        Credit guarantee coverage will be available for eligible borrowers from this financing facility under Credit Guarantee Fund Trust for Micro and Small Enterprises (CGTMSE) scheme for loans up to ₹ 2 crore. The fee for this coverage will be paid by the Government. In case of FPOs the credit guarantee may be availed from the facility created under FPO promotion scheme of DA&amp;FW.
+                    </p>
+                    <p class="text-justify">
+                        All loans under this financing facility will have interest subvention of 3% per annum up to a limit of ₹ 2 crore. This subvention will be available for a maximum period of 7 years. In case of loans beyond ₹ 2 crore, then interest subvention will be limited up to ₹ 2 crore. The extent and percentage of funding to private entrepreneurs out of the total financing facility may be fixed by the National Monitoring Committee.
+                    </p>
+                    <p class="text-justify">
+                        The Scheme will be operational from 2020-21 to 2032-33. Loan disbursement under the scheme will complete in six years.
+                    </p>
+
+                    <ul>
+                        <li><a href="/Content/video/Agri_pro_English_6.mp4" target="_blank"> Loan Application Process Video (English)</a></li>
+                        <li><a href="/Content/video/Agri_pro_Hindi_6.mp4" target="_blank"> Loan Application Process Video (Hindi)</a></li>
+
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+        <aside class="chat-section flex-column">
+            <!-- Chat Button -->
+            <button class="chat-button btn float-end" type="button" data-bs-toggle="collapse" data-bs-target="#chatbox" aria-expanded="false" onclick="window.open('https://chat-vistaar.da.gov.in/chat','_blank')">
+                <img class="chat-icon" src="/Content/images/Bharti.jpeg" alt="Open Chatbox">
+            </button>
+
+        </aside>
+
+        <div class="col-lg-6 col-xl-4 p-0">
+
+<div class="card card-home-page">
+    <div class="card-header card-header-green">
+        <h3 class="mb-0"> Beneficiary Corner</h3>
+    </div>
+    <div class="card-body mx-auto p-1">
+        <div class=" beneficiary-corner-container-no-home">
+                <a class="card " href="/Home/Registration">
+                    <img class="card-image"
+                         src="/Content/images/registration.svg" />
+                    <p class="card-title">Beneficiary</p>
+                    <p class="card-subtitle">Registration</p>
+                </a>
+                <a class="card " href="/Home/BenefitsUnderOtherScheme">
+                    <img class="card-image"
+                         src="/Content/images/circles.svg" />
+                    <p class="card-title">Benefit Under Other</p>
+                    <p class="card-subtitle">Schemes</p>
+                </a>
+                <a class="card " href="/Home/DCCBs">
+                    <img class="card-image"
+                         src="/Content/images/Audience.svg"
+                         width="50%"
+                         height="50%" />
+                    <p class="card-title">Common Users</p>
+                    <p class="card-subtitle">DCCBs</p>
+                </a>
+                <a class="card " href="/Home/MoUBank">
+                    <img class="card-image"
+                         src="/Content/images/mou.svg"
+                         width="50%"
+                         height="50%" />
+                    <p class="card-title">MoU with</p>
+                    <p class="card-subtitle">Banks</p>
+                </a>
+                <a class="card " href="/Content/DocAttachment/FINALSchemeGuidelinesAIF.pdf">
+                    <img class="card-image"
+                         src="/Content/images/guidelines.svg"
+                         width="50%"
+                         height="50%" />
+                    <p class="card-title">Scheme</p>
+                    <p class="card-subtitle">Guidelines</p>
+                </a>
+                <a class="card " href="/Home/InterestRate">
+                    <img class="card-image"
+                         src="/Content/images/intrestRates.svg" />
+                    <p class="card-title">Interest</p>
+                    <p class="card-subtitle">Rates</p>
+                </a>
+        </div>
+    </div>
+</div>
+
+        </div>
+    </div>
+
+</div>
+                </section>
+            </div>
+        </div>
+    </section>
+    <!-- External Links (Portals, Videos, Playstore App) -->
+    <section class="links_section container-fluid">
+        <div class="row">
+            <div class="bg-line justify-content-center col-12">
+                <div class="tongue_clip">
+                    <span class="tongue_icon"><img src="/Content/images/yellow_leaf.svg"> </span>
+                    <span class="tongue_text">Related Links</span>
+                </div>
+            </div>
+            <div class="px-4 pb-2 w-100">
+                <div class="justify-content-center d-flex flex-wrap text-center align-items-center">
+                    <a class="link p-2" href="https://krishikatha.da.gov.in/en/category/agri-infra-fund/" target="_blank">
+                        <span class="tongue_icon pe-2"><img src="/Content/images/links_icon.svg"> </span>
+                        <span class="link-text pe-2 no-wrap">Krishi Katha</span>
+                    </a>
+                    <a class="link p-2" href="https://krishinivesh.gov.in/" target="_blank"
+                        <span class="tongue_icon pe-2"><img src="/Content/images/links_icon.svg"> </span>
+                        <span class="link-text pe-2 no-wrap">Krishi Nivesh Portal</span>
+                    </a>
+                    <a class="link p-2" href="/Content/video/Agri_pro_English_6.mp4" target="_blank">
+                        <span class="tongue_icon pe-2"><img src="/Content/images/video_icon.svg"> </span>
+                        <span class="link-text pe-2 no-wrap">Loan Application Process Video (English)</span>
+                    </a>
+                    <a class="link p-2" href="/Content/video/Agri_pro_Hindi_6.mp4" target="_blank">
+                        <span class="tongue_icon pe-2"><img src="/Content/images/video_icon.svg"> </span>
+                        <span class="link-text pe-2 no-wrap">Loan Application Process Video (Hindi)</span>
+                    </a>
+                </div>
+                <a class="justify-content-center d-flex " href="https://play.google.com/store/apps/details?id=com.agri.krishimapper" target="_blank">
+                    <div class="android-link rounded-pill m-1 p-2">
+
+                        <span class="tongue_icon"><img src="/Content/images/android.svg"> </span>
+                        <span class="android-text">Download Krishi Mapper</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+    <section class="footer">
+        <!-- Footer -->
+<section class="footer-section">
+    <footer class="footer flex-fill w-100">
+        <nav class="footer-nav flex-wrap">
+            <a href="/">Home</a>
+            <span class="separator">|</span>
+            <a href="/Home/Login">Support</a>
+            <span class="separator">|</span>
+            <a href="/Home/FAQs">FAQ</a>
+            <span class="separator">|</span>
+            <a href="/Home/Sitemap">Sitemap</a>
+            <span class="separator">|</span>
+            <a href="/Home/WebsitePolicies">Website Policies</a>
+            <span class="separator">|</span>
+            <a href="/Home/WebInformationManager">Web Information Manager</a>
+        </nav>
+        <hr class="mb-0"/>
+        <div class="footer-info">
+            <p class="website-belongs m-2">
+                This website belongs to and Website Content Managed by Department of Agriculture & Farmers Welfare
+            </p>
+            <p class="last-updated p-0 m-0"><span class="text-monospace"> 
+                Visitor Counter :
+                <span class="border-info border-rounded p-1">Total Visitor : 3617966
+
+</span>
+                | Today:<span class=" border-info border-rounded p-1">6570</span></span></p>
+            <p class="last-updated p-0 m-0 end"><small class="font-italic float-end align-text-bottom" text-version="8.7.0">Last updated on 24,Oct,2026</small></p>
+        </div>
+    </footer>
+</section>
+    </section>
+    <script type="text/javascript" src="/Scripts/modernizr-2.8.3.js"></script>
+    <script type="text/javascript" src="/Scripts/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="/Scripts/jquery.validate.min.js"></script>
+    <script type="text/javascript" src="/Scripts/jquery.validate.unobtrusive.min.js"></script>
+    <script type="text/javascript" src="/Scripts/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="/Scripts/bootstrap-datepicker.min.js"></script>
+    <script type="text/javascript" src="/Scripts/MvcGrid/mvc-grid.js"></script>
+    <script type="text/javascript" src="/Scripts/md5.js"></script>
+    <script type="text/javascript" src="/Scripts/Chart.min.js"></script>
+    <script type="text/javascript" src="/Scripts/bootstrap-table.min.js"></script>
+    <script>
+        [].forEach.call(document.getElementsByClassName('mvc-grid'), function (element) {
+            new MvcGrid(element);
+        });
+    </script>
+
+    
+    <script>
+        $(document).ready(function () {
+            document.getElementById("increase-font").addEventListener("click", () => adjustFontSize(2));
+            document.getElementById("decrease-font").addEventListener("click", () => adjustFontSize(-2));
+            document.getElementById("reset-font").addEventListener("click", resetFontSize);
+            function adjustFontSize(change) {
+                let root = document.documentElement;
+                let currentSize = parseInt(getComputedStyle(root).getPropertyValue('--font-size'));
+                let newSize = currentSize + change;
+                root.style.setProperty('--font-size', newSize + 'px');
+            }
+            function resetFontSize() {
+                document.documentElement.style.setProperty('--font-size', '16px');
+            }
+        });
+    </script>
+    <!-- Bhashini script at end of body -->
+    <script src="https://translation-plugin.bhashini.co.in/v4/website_translation_utility.js" defer async language-icon-color="black"></script>
+</body>
+</html>

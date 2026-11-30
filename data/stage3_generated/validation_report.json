@@ -1,0 +1,18 @@
+{
+  "documents_attempted": 10,
+  "integrity_pass": 10,
+  "eligible_pages": 127,
+  "covered_schemes": [
+    "SCH039",
+    "SCH067",
+    "SCH072"
+  ],
+  "candidate_facts": 1035,
+  "invalid_evidence": 0,
+  "index_checked": true,
+  "retrieval_evaluation": "not run; independent labeled queries required",
+  "index_count_matches": true,
+  "chunk_ids_unique": true,
+  "chunks_grounded": true,
+  "structural_pass": true
+}

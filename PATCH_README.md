@@ -1,0 +1,1 @@
+Back up data/scheme_collection before running: the manifest and review queue are overwritten. Copy dataset_builder files into the project. Run python dataset_builder/run_pipeline.py --overrides-only. This pilot uses discovered candidate links, not verified evidence. Existing TLS and robots checks remain enabled. Review downloaded text before approval. No live tests performed.

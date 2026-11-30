@@ -1,0 +1,11 @@
+﻿scheme_id,sha256,final_url,decision,effective_date,reviewer,notes
+SCH023,86a818e575568659e95d9510fd77e92318110a485b049c6a7384a4a2585317a9,https://tbcindia.mohfw.gov.in/direct-benefit-transfer/,hold,,AI preliminary review,Landing page; obtain nutrition support scheme details or DBT manual.
+SCH039,8473140ce7572b62f354f3a2e45d78e6c9fec700b21d77b194d2dcc6bb8165c4,https://agriinfra.dac.gov.in/Home/SchemeOverview,candidate_accept,,AI preliminary review,Relevant overview; check policy currency.
+SCH039,4f8dcf93f014cb08f62f009cdca127eab867a19c6a329c751ec271d2e90ad86f,https://agriinfra.dac.gov.in/Home/EligibleProjects,candidate_accept,,AI preliminary review,Relevant project eligibility; preserve table structure.
+SCH039,e288286a9ec4572d53fa80e07d0bd87825a47fff34af1d72e96c250740afe163,https://agriinfra.dac.gov.in/Home/FAQs,candidate_accept,,AI preliminary review,Relevant FAQ; check policy currency.
+SCH039,5c8e75a3e2ecfd0aea93ff04abf29788d20b26cf05148f3d12a214f3c9e665da,https://agriinfra.dac.gov.in/Content/DocAttachment/FINALSchemeGuidelinesAIF.pdf,candidate_accept,,AI preliminary review,Revised guidelines September 2024; verify supersession.
+SCH046,3111323d93100e3890c90281deef0af1b59de69f513781e5e636c3d6f901bcb6,https://pmmvy.wcd.gov.in/Content/assets/PDF/MissionShaktiGuidelines.pdf,hold,,AI preliminary review,Umbrella Mission Shakti guidelines; isolate PMMVY section and verify newer version.
+SCH067,bea3f55ade5f124ec2eb3be6ec710539aa76b8355d61e8d5e3a773273cd46ebe,https://pmvishwakarma.gov.in/cdn/MiscFiles/eng_v30.0_PM_Vishwakarma_Guidelines_final.pdf,hold,,AI preliminary review,Corrupted text extraction; re-extract and compare with PDF.
+SCH067,354709b1bcbd13c42cba986721097120afab75743ab0ac6a6bebe7a3306009c5,https://pmvishwakarma.gov.in/Home/FAQ,candidate_accept,,AI preliminary review,Relevant FAQ; check policy currency.
+SCH072,74c4f6724f6645f08463e9b09009edd3ddd720739bf2a13af0f4bf22fea4b0f3,https://pmaymis.gov.in/PMAYMIS2_2024/Operational-Guidelines-of-PMAY-U-2.pdf,candidate_accept,,AI preliminary review,September 2024 guidelines; stated implementation starts 2024-09-01; verify supersession.
+SCH083,e4306af2ea32fd0bcb02395307f02d112cf2ab42e81bc74714c84331b69d597c,https://pmsvanidhi.mohua.gov.in/Default/ViewFile/?id=FAQEng.pdf&path=MiscFiles,hold,,AI preliminary review,Original COVID-era FAQ; verify revised policy before current questions.
