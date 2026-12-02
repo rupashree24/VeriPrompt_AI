@@ -1,0 +1,1 @@
+AES uses a 128-bit block size. AES is an encryption standard.

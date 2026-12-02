@@ -1,0 +1,295 @@
+{
+  "baseline_files_preserved": true,
+  "baseline_sha256_before": {
+    "stage04_human_review.csv": "a372efa6c3b796b1a59debdde7d3d8fcb0791e9a812c10ff21d68947c446b7a0",
+    "stage04_question_candidates.json": "aa8985f90fd4b0732d6ad12d638ce872cccfe0cd8e04423547d5977c120b9fc7",
+    "stage05_claim_candidates.json": "97839734209e35a99227012988ab3a12c482f5e2dc4f8bd7ac83e186ca214291",
+    "stage05_duplicate_report.json": "846bd323cf287d2523a8ca5a2ba45aebc0c4b95c93750236d48dad7401c69820",
+    "stage05_evidence_validation.json": "3bd12de609b236e834233ebcddacc105cc1bbbdcd43749ea11abb75e6e27e503",
+    "stage05_human_review.csv": "747013c13e305fb75cfbd109f348019e013398e61b5dd763b713367995cfd71a",
+    "stage3_extraction_comparison.json": "cb58664d2b589ceb88527c08baf0ba835978ce06b5576525ee7dc9ad8a8a15bd",
+    "validation_report.json": "28c07d55db45939ebbc2f375c86d70a8d567e3579f7bbf4fa628fd2eb17f8dd9"
+  },
+  "baseline_sha256_after": {
+    "stage04_human_review.csv": "a372efa6c3b796b1a59debdde7d3d8fcb0791e9a812c10ff21d68947c446b7a0",
+    "stage04_question_candidates.json": "aa8985f90fd4b0732d6ad12d638ce872cccfe0cd8e04423547d5977c120b9fc7",
+    "stage05_claim_candidates.json": "97839734209e35a99227012988ab3a12c482f5e2dc4f8bd7ac83e186ca214291",
+    "stage05_duplicate_report.json": "846bd323cf287d2523a8ca5a2ba45aebc0c4b95c93750236d48dad7401c69820",
+    "stage05_evidence_validation.json": "3bd12de609b236e834233ebcddacc105cc1bbbdcd43749ea11abb75e6e27e503",
+    "stage05_human_review.csv": "747013c13e305fb75cfbd109f348019e013398e61b5dd763b713367995cfd71a",
+    "stage3_extraction_comparison.json": "cb58664d2b589ceb88527c08baf0ba835978ce06b5576525ee7dc9ad8a8a15bd",
+    "validation_report.json": "28c07d55db45939ebbc2f375c86d70a8d567e3579f7bbf4fa628fd2eb17f8dd9"
+  },
+  "api_calls": 0,
+  "stage04": {
+    "baseline_rows_inspected": 100,
+    "v2_candidate_rows": 60,
+    "baseline_rows_retained": 59,
+    "supplemental_facet_questions": 1,
+    "excluded_rows": 41,
+    "baseline_question_exact_duplicate_pairs": 0,
+    "v2_question_exact_duplicate_pairs": 0,
+    "baseline_question_exact_duplicate_pair_rate": 0.0,
+    "v2_question_exact_duplicate_pair_rate": 0.0,
+    "baseline_question_near_duplicate_pairs_at_threshold": 29,
+    "v2_question_near_duplicate_pairs_at_threshold": 0,
+    "baseline_question_near_duplicate_pairs": [
+      {
+        "id_1": "S04-CAND-011",
+        "id_2": "S04-CAND-090",
+        "similarity": 0.9028
+      },
+      {
+        "id_1": "S04-CAND-018",
+        "id_2": "S04-CAND-019",
+        "similarity": 0.936
+      },
+      {
+        "id_1": "S04-CAND-018",
+        "id_2": "S04-CAND-020",
+        "similarity": 0.936
+      },
+      {
+        "id_1": "S04-CAND-018",
+        "id_2": "S04-CAND-029",
+        "similarity": 0.9205
+      },
+      {
+        "id_1": "S04-CAND-019",
+        "id_2": "S04-CAND-020",
+        "similarity": 0.9872
+      },
+      {
+        "id_1": "S04-CAND-019",
+        "id_2": "S04-CAND-029",
+        "similarity": 0.8896
+      },
+      {
+        "id_1": "S04-CAND-020",
+        "id_2": "S04-CAND-029",
+        "similarity": 0.8959
+      },
+      {
+        "id_1": "S04-CAND-033",
+        "id_2": "S04-CAND-035",
+        "similarity": 0.8851
+      },
+      {
+        "id_1": "S04-CAND-033",
+        "id_2": "S04-CAND-036",
+        "similarity": 0.9038
+      },
+      {
+        "id_1": "S04-CAND-033",
+        "id_2": "S04-CAND-040",
+        "similarity": 0.8844
+      },
+      {
+        "id_1": "S04-CAND-034",
+        "id_2": "S04-CAND-035",
+        "similarity": 0.896
+      },
+      {
+        "id_1": "S04-CAND-035",
+        "id_2": "S04-CAND-036",
+        "similarity": 0.8934
+      },
+      {
+        "id_1": "S04-CAND-036",
+        "id_2": "S04-CAND-040",
+        "similarity": 0.9043
+      },
+      {
+        "id_1": "S04-CAND-037",
+        "id_2": "S04-CAND-039",
+        "similarity": 0.8848
+      },
+      {
+        "id_1": "S04-CAND-042",
+        "id_2": "S04-CAND-044",
+        "similarity": 0.9419
+      },
+      {
+        "id_1": "S04-CAND-042",
+        "id_2": "S04-CAND-068",
+        "similarity": 0.9
+      },
+      {
+        "id_1": "S04-CAND-044",
+        "id_2": "S04-CAND-068",
+        "similarity": 0.8869
+      },
+      {
+        "id_1": "S04-CAND-048",
+        "id_2": "S04-CAND-049",
+        "similarity": 0.8961
+      },
+      {
+        "id_1": "S04-CAND-048",
+        "id_2": "S04-CAND-050",
+        "similarity": 0.9032
+      },
+      {
+        "id_1": "S04-CAND-049",
+        "id_2": "S04-CAND-050",
+        "similarity": 0.88
+      },
+      {
+        "id_1": "S04-CAND-055",
+        "id_2": "S04-CAND-066",
+        "similarity": 0.9499
+      },
+      {
+        "id_1": "S04-CAND-074",
+        "id_2": "S04-CAND-078",
+        "similarity": 0.9043
+      },
+      {
+        "id_1": "S04-CAND-074",
+        "id_2": "S04-CAND-079",
+        "similarity": 0.9539
+      },
+      {
+        "id_1": "S04-CAND-075",
+        "id_2": "S04-CAND-078",
+        "similarity": 0.9103
+      },
+      {
+        "id_1": "S04-CAND-075",
+        "id_2": "S04-CAND-081",
+        "similarity": 0.8829
+      },
+      {
+        "id_1": "S04-CAND-076",
+        "id_2": "S04-CAND-080",
+        "similarity": 0.9205
+      },
+      {
+        "id_1": "S04-CAND-077",
+        "id_2": "S04-CAND-080",
+        "similarity": 0.8829
+      },
+      {
+        "id_1": "S04-CAND-078",
+        "id_2": "S04-CAND-079",
+        "similarity": 0.9164
+      },
+      {
+        "id_1": "S04-CAND-095",
+        "id_2": "S04-CAND-096",
+        "similarity": 0.8991
+      }
+    ],
+    "v2_question_near_duplicate_pairs": [],
+    "baseline_question_near_duplicate_pair_rate": 0.005858585858585859,
+    "v2_question_near_duplicate_pair_rate": 0.0,
+    "baseline_answer_leaking_rows": 100,
+    "v2_answer_leaking_rows": 0,
+    "baseline_numeric_answer_leaking_rows": 23,
+    "baseline_quoted_answer_fragment_rows": 100,
+    "baseline_naturalness_screen_pass_rows": 0,
+    "v2_naturalness_screen_pass_rows": 60,
+    "v2_malformed_question_rows": 0,
+    "v2_source_quote_or_page_locator_rows": 0,
+    "v2_evidence_traceable_rows": 60,
+    "baseline_scheme_coverage": {
+      "SCH067": 35,
+      "SCH072": 23,
+      "SCH039": 42
+    },
+    "v2_scheme_coverage": {
+      "SCH067": 21,
+      "SCH072": 16,
+      "SCH039": 23
+    },
+    "baseline_topic_coverage": {
+      "age": 2,
+      "application_procedure": 19,
+      "benefits": 24,
+      "eligibility": 21,
+      "exclusions": 5,
+      "required_documents": 5,
+      "income": 6,
+      "effective_date": 1,
+      "geography": 17
+    },
+    "v2_topic_coverage": {
+      "age": 1,
+      "application_procedure": 12,
+      "benefits": 17,
+      "eligibility": 10,
+      "exclusions": 7,
+      "required_documents": 2,
+      "income": 3,
+      "effective_date": 1,
+      "historical_policy_event": 1,
+      "geography": 3,
+      "administration": 2,
+      "policy_announcement": 1
+    },
+    "baseline_scheme_topic_cells": 20,
+    "v2_scheme_topic_cells": 20,
+    "language_assessment": "Every retained question was rewritten and screened for directness, natural wording, independent answerability, unnecessary quotations, page-locator leakage, and answer-value leakage. This is an authoring screen, not human source approval."
+  },
+  "stage05": {
+    "baseline_rows_inspected": 100,
+    "v2_candidate_claims": 85,
+    "baseline_rows_excluded_with_reason": 41,
+    "baseline_rows_retained_or_rewritten": 59,
+    "baseline_compound_or_quality_flags": 14,
+    "v2_claims_flagged_possible_compound": 0,
+    "v2_exact_duplicate_pairs": 0,
+    "v2_near_duplicate_pairs": 2,
+    "v2_exact_duplicate_pair_rate": 0.0,
+    "v2_near_duplicate_pair_rate": 0.0005602240896358543,
+    "v2_evidence_traceable_claims": 85,
+    "v2_evidence_traceability_rate": 1.0,
+    "baseline_near_duplicate_investigation": [
+      {
+        "claim_id_1": "S05-S-CAND-019",
+        "claim_id_2": "S05-S-CAND-020",
+        "similarity": 0.9615,
+        "claim_1": "LIG is defined as households with an annual income from ₹3 lakh up to ₹6 lakh.",
+        "claim_2": "MIG is defined as households with an annual income from ₹6 lakh up to ₹9 lakh.",
+        "disposition": "retain_as_distinct_candidates",
+        "reason": "The passages define different income categories and different bands (LIG versus MIG); high lexical similarity reflects parallel definitions, not duplicate meaning. Verify the category boundaries during human source review."
+      }
+    ],
+    "v2_near_duplicate_investigation": [
+      {
+        "id_1": "S05-V2-019-01",
+        "id_2": "S05-V2-020-01",
+        "similarity": 0.9615,
+        "claim_1": "LIG is defined as households with an annual income from ₹3 lakh up to ₹6 lakh.",
+        "claim_2": "MIG is defined as households with an annual income from ₹6 lakh up to ₹9 lakh.",
+        "disposition": "retain_as_distinct_category_claims",
+        "reason": "LIG and MIG have different income bands; similar wording is expected and both must remain."
+      },
+      {
+        "id_1": "S05-V2-058-01",
+        "id_2": "S05-V2-058-03",
+        "similarity": 0.9024,
+        "claim_1": "The AIF document identifies interest subvention as a way to support priority-sector lending for currently unviable projects.",
+        "claim_2": "The AIF document identifies credit guarantees as a way to support priority-sector lending for currently unviable projects.",
+        "disposition": "retain_as_distinct_mechanism_claims",
+        "reason": "Interest subvention and credit guarantees are different support mechanisms explicitly listed in the same passage."
+      }
+    ],
+    "manually_removed_semantic_duplicate_clauses": [
+      {
+        "baseline_claim_id": "S05-S-CAND-049",
+        "removed_clause": "CGTMSE credit-guarantee coverage for loans up to INR 2 crore",
+        "duplicate_of_baseline_claim_id": "S05-S-CAND-048",
+        "retained_distinct_clause": "No collateral is required for eligible AIF loans up to INR 2 crore."
+      }
+    ],
+    "verified_label_counts": {
+      "Supported": 0,
+      "Unsupported": 0,
+      "Contradicted": 0
+    },
+    "all_v2_claims_pending_human_review": true,
+    "v2_atomicity_flag_rate": 0.0
+  },
+  "interpretation": "Baseline candidate JSON/CSV files were read-only. V2 excludes unusable fragments and duplicates, rewrites retained questions, and atomizes supported candidate claims only where the same verbatim passage supports each proposition. All source approval and semantic entailment labels remain for human review."
+}

@@ -9,4 +9,18 @@ def extract_claims(answer,llm):
     return claims
 
 def local_claims(answer):
-    return [{'claim':re.sub(r'\[C\d+\]','',s).strip(),'citations':re.findall(r'\[(C\d+)\]',s)} for s in answer.splitlines() if s.strip()]
+    if not isinstance(answer,str):
+        raise ValueError('Answer must be a string')
+    claims=[]
+    # Keep citation markers attached to the sentence they qualify.
+    for line in answer.splitlines():
+        line=re.sub(r'([.!?])\s*(\[(C\d+)\])',r' [\3]\1',line.strip())
+        for sentence in re.split(r'(?<=[.!?])\s+(?=[A-Z0-9])',line):
+            if not sentence.strip():
+                continue
+            citations=re.findall(r'\[(C\d+)\]',sentence)
+            claim=re.sub(r'\[C\d+\]','',sentence).strip()
+            claim=re.sub(r'\s+([.!?])',r'\1',claim)
+            if claim:
+                claims.append({'claim':claim,'citations':citations})
+    return claims

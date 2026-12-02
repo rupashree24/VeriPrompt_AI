@@ -10,8 +10,10 @@
     "format": "html",
     "characters": 1789,
     "issues": [],
-    "integrity": "pass",
-    "pages": 1
+    "integrity": "reconciled",
+    "pages": 1,
+    "integrity_resolution_ref": "data/scheme_collection/quarantine/SCH023_source_integrity_resolution.json",
+    "integrity_resolution_note": "Raw bytes restored from matching repository archive member; see resolution record. Source remains pending_review; policy currency unverified."
   },
   {
     "scheme_id": "SCH039",

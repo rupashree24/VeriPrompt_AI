@@ -1,0 +1,60 @@
+{
+  "facts.json": {
+    "candidate_count": 1035,
+    "all_need_human_review": true,
+    "field_counts": {
+      "eligibility": 145,
+      "geography": 447,
+      "benefits": 296,
+      "application_procedure": 70,
+      "exclusions": 11,
+      "income": 29,
+      "required_documents": 35,
+      "age": 2
+    },
+    "source_page_quote_matches": 1035,
+    "source_page_quote_match_rate": 1.0,
+    "duplicate_evidence_rows": 241
+  },
+  "facts_v2_experimental.json": {
+    "candidate_count": 514,
+    "all_need_human_review": true,
+    "field_counts": {
+      "benefits": 120,
+      "eligibility": 63,
+      "geography": 258,
+      "application_procedure": 38,
+      "income": 18,
+      "required_documents": 15,
+      "age": 1,
+      "effective_date": 1
+    },
+    "source_page_quote_matches": 514,
+    "source_page_quote_match_rate": 1.0,
+    "duplicate_evidence_rows": 0
+  },
+  "facts_v3_test.json": {
+    "candidate_count": 31,
+    "all_need_human_review": true,
+    "field_counts": {
+      "age": 1,
+      "benefits": 11,
+      "eligibility": 6,
+      "exclusions": 5,
+      "application_procedure": 1,
+      "required_documents": 2,
+      "income": 4,
+      "effective_date": 1
+    },
+    "source_page_quote_matches": 31,
+    "source_page_quote_match_rate": 1.0,
+    "duplicate_evidence_rows": 0
+  },
+  "interpretation": {
+    "V1": "Largest candidate yield (1035); 241 duplicate evidence rows and heavy geography classification suggest high review burden.",
+    "V2": "514 candidates, no exact duplicate evidence rows; stricter sentence rules reduce volume, but lexical classification still does not establish semantic correctness.",
+    "V3": "31 candidates from a six-page Gemini pilot with no recorded extraction errors; too small and selectively sampled for a quality or accuracy comparison.",
+    "shared_limitations": "All outputs are unreviewed candidates. Exact source quote presence checks provenance only, not correct scheme attribution, field classification, completeness, currentness, or entailment.",
+    "selection": "Candidate generation prioritizes V3, then V2, then V1 for review diversity; this is not an accuracy-based winner selection."
+  }
+}

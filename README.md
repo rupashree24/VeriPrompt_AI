@@ -18,13 +18,13 @@ Offline fixture mode needs no API key or model downloads. It uses TF-IDF, exact 
 ## Live mode
 Copy `.env.example` to `.env` and set your Gemini API key and available model ID. Obtain a key from https://aistudio.google.com/apikey. Never commit `.env`. First live run downloads embedding and NLI models; CPU is supported but may be slow. API usage may incur charges.
 ```bash
-python main.py --question "What is the AES block size?"
+python main.py --folder data/full_documents --question "What is the AES block size?"
 streamlit run app.py
 ```
 Uncheck Offline fixture mode in the dashboard. Select a strategy or enter your own answer for verification.
 
 ## Corpus and datasets
-`data/documents` contains three manually authored short summaries with source links, not verbatim full standards. `data/questions.json` contains six starter questions with reference claims and answerability; `data/ground_truth.json` contains five manually authored verification examples. These are smoke-test fixtures, not a publication-grade benchmark. Download public full standards with `python collect.py`, then use `--folder data/full_documents` or change the dashboard corpus directory. Review downloaded documents and revise annotations to match the chosen corpus. Add PDF/TXT/MD files as needed. For research, expand to 100–200 questions and independent human annotations; separate calibration and held-out test sets. RAGTruth (https://github.com/ParticleMedia/RAGTruth) is an optional external benchmark requiring adaptation of its span labels; it is not bundled or automatically evaluated.
+The repository currently includes only `tests/fixtures/fixture.txt`, a two-sentence AES smoke-test corpus. It is not a complete standard or a research corpus. The previously documented `data/documents`, `data/questions.json`, and `data/ground_truth.json` starter files are not present in this checkout. Demo mode defaults to the local fixture; the dashboard reports when research evaluation files are missing. Download public full standards with `python collect.py`, then use `--folder data/full_documents` or set the dashboard corpus directory. Review downloaded documents and revise annotations to match the chosen corpus. For research, create independently reviewed questions and labels, then separate development, calibration and held-out sets. RAGTruth is not bundled or automatically evaluated.
 
 ## Architecture and phases
 | Phase | Implementation |
@@ -43,11 +43,15 @@ Uncheck Offline fixture mode in the dashboard. Select a strategy or enter your o
 
 ## Evaluation
 ```bash
-python benchmark.py --repeats 3
+python benchmark.py --repeats 1 --folder data/approved_documents --source-manifest data/approved_source_manifest.json --questions data/held_out_questions.json --few-shot-examples data/reviewed_few_shot.json --output-dir results/stage06_pilot
 ```
-Runs all six configurations on the same questions with the same generator and verifier. Results are written to results/evaluation_results.csv, details.json and verifier.json. Start with one repetition to check API cost. No results are fabricated. The dashboard can run a smaller experiment and export CSV.
+The benchmark fails closed unless the exact source corpus, held-out questions, and disjoint few-shot examples have named human approval and traceable evidence. Those approved files do not currently exist; the command above is an example for a later approved run, not a command to run against candidate data. No Stage 06 experiment has been executed. The dashboard fixture comparison is only a UI smoke test and must not be reported as an experiment.
 
-Faithfulness = supported / total claims; hallucination proxy = (unsupported + contradicted) / total; contradiction and unsupported rates are reported separately. Citation coverage counts claims with citations; valid coverage counts claims with at least one supporting citation from supplied generation context; citation precision divides valid cited claims by cited claims. Claim rates are percentages, undefined for zero claims. Answer relevance is embedding cosine similarity (TF-IDF in demo); completeness is fraction of reference claims entailed by at least one extracted claim. Zero extracted claims is an abstention proxy, not a definitive refusal classifier. Latency includes extraction and verification; tokens include generator and extractor API usage. Verifier evaluation reports accuracy, macro precision, recall, F1 and confusion matrix. Unsupported does not mean false. Conflicting evidence is conservatively marked unsupported and flagged. Threshold 0.8 is a starting heuristic, not calibrated confidence. Pairwise NLI may miss multi-hop evidence. Compare abstention by answerability and report cost, completeness and uncertainty; use human evaluation to validate automatic scores. The same corpus is used for all strategies, but only RAG strategies receive context during generation. Few-shot examples must be separated from held-out questions for formal experiments.
+Faithfulness counts supported claims; contradiction, unsupported, insufficient-evidence and conflict rates are reported separately. The hallucination field is a contradiction proxy and does not classify insufficient evidence as false. Citation coverage counts claims with citations; valid coverage counts claims with at least one supporting citation from supplied generation context. Answer relevance is embedding cosine similarity (TF-IDF in demo); completeness is a proxy based on reference claims entailed by extracted claims. Zero extracted claims is an abstention proxy, not a definitive refusal classifier. Latency includes extraction and verification; tokens include generator and extractor API usage. Verifier evaluation reports accuracy, macro precision, recall, F1 and confusion matrix. Threshold 0.8 is a starting heuristic, not calibrated confidence. Pairwise NLI may miss multi-hop evidence. Use human evaluation to validate automatic scores. The same corpus and top-five retrieval configuration are used for all strategies, but only RAG strategies receive context during generation. Few-shot examples must be separated from held-out questions for formal experiments.
+
+## Stages 04–07
+
+See [STAGE1_3_AUDIT.md](STAGE1_3_AUDIT.md), [STAGE4_7_README.md](STAGE4_7_README.md), and [STAGE1_7_COMPLETION_REPORT.md](STAGE1_7_COMPLETION_REPORT.md) for current implementation status, source drift, candidate review packs, experiment readiness, offline tests and remaining human decisions. Candidate data and source recommendations are not human-approved ground truth.
 
 ## GitHub
 Create an empty repository named VeriPrompt-AI on GitHub, then run:
