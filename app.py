@@ -16,7 +16,7 @@ st.caption("Claim-level fact checking and prompt evaluation")
 
 with st.sidebar:
     demo = st.checkbox("Offline fixture mode", value=True)
-    folder = st.text_input("Corpus directory", "data/documents")
+    folder = st.text_input("Corpus directory", "tests/fixtures")
     page = st.radio("Page", ["Knowledge base", "Fact checker", "Prompt comparison", "Evaluation analytics"])
 
 
@@ -42,13 +42,16 @@ if demo:
 
 if not corpus_valid(folder):
     st.stop()
+if not demo and Path(folder).resolve() == Path("tests/fixtures").resolve():
+    st.error("The bundled AES fixture is for offline smoke tests. Select a reviewed local corpus before enabling live model calls.")
+    st.stop()
 
 try:
     if page == "Knowledge base":
         chunks = create_chunks(load_documents(folder))
         st.subheader("Knowledge base")
         st.write(f"{len(chunks)} indexed chunks")
-        st.dataframe(chunks, use_container_width=True)
+        st.dataframe(chunks, width="stretch")
         if st.button("Reload corpus"):
             st.cache_resource.clear()
             st.rerun()
@@ -66,6 +69,8 @@ try:
             result = engine(demo, folder).run(question, strategy, custom or None)
             st.markdown("### Answer")
             st.write(result["answer"])
+            st.write("Overall verification:", result["verification"]["status"])
+            st.json(result["verification"]["summary"])
 
             m = result["metrics"]
             cols = st.columns(3)
@@ -79,7 +84,12 @@ try:
                 with st.expander(f"{claim['label']}: {claim['claim']}"):
                     st.write("Citation valid:", claim["citation_valid"])
                     st.write("Conflicting evidence:", claim["conflict"])
-                    st.dataframe(claim["evidence"], use_container_width=True)
+                    st.dataframe(claim["evidence"], width="stretch")
+            with st.expander("Retrieved evidence and provenance"):
+                st.write("Evidence retrieved for this question; only RAG strategies receive it during generation.")
+                st.dataframe(result["retrieved_evidence"], width="stretch")
+                st.write("Evidence supplied to generation")
+                st.dataframe(result["generation_evidence"], width="stretch")
             st.json(m)
 
     elif page == "Prompt comparison":
@@ -101,7 +111,7 @@ try:
                 }
                 for result in results
             ])
-            st.dataframe(df, use_container_width=True)
+            st.dataframe(df, width="stretch")
             chart_df = df.set_index("strategy")[["faithfulness", "hallucination"]]
             st.bar_chart(chart_df)
             with st.expander("Full results"):
@@ -111,11 +121,20 @@ try:
         st.subheader("Evaluation analytics")
 
         if st.button("Evaluate verifier"):
-            ground_truth = json.loads(Path("data/ground_truth.json").read_text(encoding="utf-8"))
-            st.json(engine(demo, folder).benchmark_verifier(ground_truth))
+            labels_path = Path("data/ground_truth.json")
+            if not labels_path.is_file():
+                st.warning("No verifier evaluation labels are present. Add human-reviewed labels before calculating research metrics.")
+            else:
+                st.warning("These starter labels are fixtures, not a research evaluation set.")
+                ground_truth = json.loads(labels_path.read_text(encoding="utf-8"))
+                st.json(engine(demo, folder).benchmark_verifier(ground_truth))
 
         if st.button("Run starter benchmark", type="primary"):
-            questions = json.loads(Path("data/questions.json").read_text(encoding="utf-8"))
+            questions_path = Path("data/questions.json")
+            if not questions_path.is_file():
+                st.warning("No starter evaluation questions are present. Use the Stage 06 readiness-gated runner with approved, held-out data.")
+                st.stop()
+            questions = json.loads(questions_path.read_text(encoding="utf-8"))
             if demo:
                 rows = []
                 details = []
@@ -150,7 +169,7 @@ try:
                 df = pd.read_csv(saved)
 
         if df is not None:
-            st.dataframe(df, use_container_width=True)
+            st.dataframe(df, width="stretch")
             if "strategy" in df.columns:
                 st.bar_chart(df.groupby("strategy")[["faithfulness", "hallucination"]].mean())
             st.download_button(

@@ -1,0 +1,169 @@
+{
+  "v3_claim_count": 81,
+  "v4_claim_count": 81,
+  "scheme_counts": {
+    "SCH039": 27,
+    "SCH067": 32,
+    "SCH072": 22
+  },
+  "unchanged_wording_count": 73,
+  "rewritten_count": 8,
+  "human_verification_required_count": 5,
+  "sound_claim_count": 19,
+  "primary_evidence_traceable_count": 81,
+  "supplemental_evidence_item_count": 14,
+  "source_trace_failures": [],
+  "supplemental_trace_failures": [],
+  "missing_v3_fields": [],
+  "original_field_changes": [],
+  "v3_exact_duplicate_pairs": [],
+  "v4_exact_duplicate_pairs": [],
+  "v3_near_duplicate_pairs_threshold_0_86": [
+    {
+      "claim_ids": [
+        "S05-V2-019-01",
+        "S05-V2-020-01"
+      ],
+      "similarity": 0.962
+    },
+    {
+      "claim_ids": [
+        "S05-V2-021-01",
+        "S05-V2-021-02"
+      ],
+      "similarity": 0.868
+    },
+    {
+      "claim_ids": [
+        "S05-V2-058-01",
+        "S05-V2-058-02"
+      ],
+      "similarity": 0.873
+    },
+    {
+      "claim_ids": [
+        "S05-V2-058-01",
+        "S05-V2-058-03"
+      ],
+      "similarity": 0.902
+    }
+  ],
+  "v4_near_duplicate_pairs_threshold_0_86": [
+    {
+      "claim_ids": [
+        "S05-V2-019-01",
+        "S05-V2-020-01"
+      ],
+      "similarity": 0.962
+    },
+    {
+      "claim_ids": [
+        "S05-V2-021-01",
+        "S05-V2-021-02"
+      ],
+      "similarity": 0.868
+    },
+    {
+      "claim_ids": [
+        "S05-V2-058-01",
+        "S05-V2-058-02"
+      ],
+      "similarity": 0.873
+    },
+    {
+      "claim_ids": [
+        "S05-V2-058-01",
+        "S05-V2-058-03"
+      ],
+      "similarity": 0.902
+    }
+  ],
+  "new_near_duplicate_pairs": [],
+  "no_new_near_duplicate_pairs": true,
+  "v2_files_unchanged": true,
+  "v3_files_unchanged": true,
+  "v2_file_sha256": {
+    "README.md": "605bdab88d6b6f174a7c5e6d1fb72158aca7856efb2ad374223ef945708aebdf",
+    "stage04_human_review_v2.csv": "7c21865ea339fc00d92a726ac1567a2db629bde4c0b1a341a2b3bea143a9a795",
+    "stage04_question_candidates_v2.json": "7e0d5dbefbabacd81564713aa412405ba0b286c01f90224427c667bb7266eebc",
+    "stage04_question_comparison_v2.csv": "72e815411275dc3e7fe310ef0fdfe943691dea24827adf7747a59302924f5381",
+    "stage05_claim_candidates_v2.json": "a3935ff09b57f295572426afa6d47f0183941627d3689d7f6b833a60db23fc4e",
+    "stage05_claim_comparison_v2.csv": "44de3735c8ed60d968a1bf45991bc685a906aa3a0d265f027a93abb2d4ff2e60",
+    "stage05_human_review_v2.csv": "92b58d04d597d6919a68b6cdfb39156772e63d76eb916eed841e6a15d9793e7a",
+    "stage4_5_comparison_report_v2.json": "621a19423937f46f491175acba5bcd80aaaf0e989900ef83d09378c789da5870"
+  },
+  "v3_file_sha256": {
+    "pm_vishwakarma_claim_audit.csv": "d5151e56842206b4701b0f1322a7b5b80c6bbd284b3cfb11e188614a25975bbc",
+    "pm_vishwakarma_source_audit.md": "8bf7e0c91493e5547a78b25ae04ea3f1b4307d8fdb58df33b503043139820e00",
+    "stage05_claim_candidates_v3.json": "8c302d6c19ea090389f833bdfa932e076f150b2f4953f67a286237da34589bf4",
+    "stage05_human_review_v3.csv": "22bfa08c831579c9a9aef2c4882ff1dba9989274f1cb8dcc23452251c1896f07",
+    "stage05_v2_vs_v3_comparison.md": "21de2da08842ad2455ef5b957ee29b96ca61ac169795f01872b10bf7d41c5c4b"
+  },
+  "checks": [
+    {
+      "name": "V4 contains all 81 V3 claims",
+      "passed": true
+    },
+    {
+      "name": "V4 contains all three schemes",
+      "passed": true
+    },
+    {
+      "name": "Every V4 claim has a unique non-empty ID",
+      "passed": true
+    },
+    {
+      "name": "Every V4 record retains required V3 fields and provenance",
+      "passed": true
+    },
+    {
+      "name": "All primary evidence matches its stored source hash/page/URL/scheme",
+      "passed": true
+    },
+    {
+      "name": "All supplemental evidence for rewrites matches its stored source",
+      "passed": true
+    },
+    {
+      "name": "Rewritten claims preserve stable IDs and original claim text lineage",
+      "passed": true
+    },
+    {
+      "name": "All eight rewrites map to audit recommendations",
+      "passed": true
+    },
+    {
+      "name": "All five unresolved claims remain flagged and pending",
+      "passed": true
+    },
+    {
+      "name": "All 19 audit-sound claims retain original wording",
+      "passed": true
+    },
+    {
+      "name": "Human review/approval fields are blank; labels and source status remain unpromoted",
+      "passed": true
+    },
+    {
+      "name": "No Unsupported or Contradicted labels were generated",
+      "passed": true
+    },
+    {
+      "name": "No exact duplicates or new near-duplicate pairs were introduced",
+      "passed": true
+    },
+    {
+      "name": "V3 AIF and PMAY-U claims remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "Atomicity metadata remains single-proposition and rewrite logic is scoped",
+      "passed": true
+    },
+    {
+      "name": "V2 and V3 file hashes unchanged after output generation",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true
+}

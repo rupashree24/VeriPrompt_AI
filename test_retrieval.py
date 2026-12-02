@@ -1,19 +1,15 @@
 
 from stage3_pipeline.build_index import search
 
-while True:
-    query = input("\nEnter your question: ")
 
-    if query.lower() == "exit":
-        break
+def main():
+    while True:
+        query = input("\nEnter your question (or 'exit'): ")
+        if query.strip().lower() == "exit":
+            return
+        for i, result in enumerate(search(query, k=5), 1):
+            print(f"\n{'=' * 60}\nResult {i}\nScheme: {result['scheme_name']}\nPage: {result['page']}\nSource: {result['source_url']}\n{result['text']}")
 
-    results = search(query, k=5)
 
-    for i, result in enumerate(results, 1):
-        print(f"\n{'=' * 60}")
-        print(f"Result {i}")
-        print(f"Scheme: {result['scheme_name']}")
-        print(f"Similarity: {result['score']:.4f}")
-        print(f"Source: {result['source_url']}")
-        print(f"Page: {result['page']}")
-        print(f"\nEvidence:\n{result['text']}")
+if __name__ == "__main__":
+    main()

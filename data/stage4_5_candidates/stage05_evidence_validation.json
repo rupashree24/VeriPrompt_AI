@@ -1,0 +1,8 @@
+{
+  "candidate_rows": 100,
+  "source_page_quote_matches": 100,
+  "source_page_quote_match_rate": 1.0,
+  "human_approved_source_rows": 0,
+  "verified_ground_truth_rows": 0,
+  "interpretation": "Verbatim source-page presence is a provenance check only; it does not establish policy currency, correct scheme attribution, or human entailment labels."
+}

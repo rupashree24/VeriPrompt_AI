@@ -1,0 +1,13 @@
+{
+  "candidate_rows": 100,
+  "exact_duplicate_groups": 0,
+  "near_duplicate_threshold": 0.9,
+  "near_duplicate_pairs": [
+    {
+      "claim_id_1": "S05-S-CAND-019",
+      "claim_id_2": "S05-S-CAND-020",
+      "similarity": 0.9615
+    }
+  ],
+  "status": "candidate-level automated screen; human review required"
+}

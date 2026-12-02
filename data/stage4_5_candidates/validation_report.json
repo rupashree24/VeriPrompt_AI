@@ -1,0 +1,16 @@
+{
+  "generated_at": "reproducible local build; no external API calls",
+  "source_documents_human_approved": 0,
+  "input_traceable_candidate_rows": 1517,
+  "stage04_candidate_rows": 100,
+  "stage04_validated_final_rows": 0,
+  "stage05_supported_candidate_rows": 100,
+  "stage05_verified_ground_truth_rows": 0,
+  "stage05_class_counts_verified": {
+    "Supported": 0,
+    "Unsupported": 0,
+    "Contradicted": 0
+  },
+  "reason": "All existing Stage 3 review records are AI preliminary or candidate_accept and lack named human approval, effective dates, and approval notes. No supported/unsupported/contradicted ground truth is asserted.",
+  "additional_evidence_needed": "Human source approval with currentness/version confirmation; independent claim labels; corpus-completeness review for unsupported cases; direct conflicting authoritative passages for contradicted cases."
+}
