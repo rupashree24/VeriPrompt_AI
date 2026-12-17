@@ -5,4 +5,5 @@
 __pycache__/
 .pytest_cache/
 vector_store/
+data/dashboard_settings.json
 results/*.csv

@@ -186,8 +186,11 @@ def run(engine, questions, repeats=1, demonstrations=None, order_seed=0, readine
                 started = time.perf_counter()
                 clean_demos = [{"question": d["question"], "answer": d.get("reference_answer", d.get("answer", ""))} for d in demonstrations]
                 result = engine.run(q["question"], strategy, references=q.get("reference_claims", []), demonstrations=clean_demos)
-                details.append({"question_id": q.get("id", q.get("question_id")), "repeat": repeat, "order_index": order_index, **result})
-                rows.append({"question_id": q.get("id", q.get("question_id")), "strategy": strategy, "repeat": repeat, "order_index": order_index, "answerable": q.get("answerable"), "latency_seconds": time.perf_counter() - started, **result["metrics"]})
+                qid = q.get("id", q.get("question_id"))
+                scheme_id = q.get("scheme_id", "Unspecified")
+                category = q.get("topic", q.get("category", "Unspecified"))
+                details.append({"question_id": qid, "scheme_id": scheme_id, "question_category": category, "repeat": repeat, "order_index": order_index, **result})
+                rows.append({"question_id": qid, "scheme_id": scheme_id, "question_category": category, "strategy": strategy, "repeat": repeat, "order_index": order_index, "answerable": q.get("answerable"), "latency_seconds": time.perf_counter() - started, **result["metrics"]})
     return pd.DataFrame(rows), details
 
 

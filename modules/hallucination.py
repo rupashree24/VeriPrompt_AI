@@ -6,7 +6,7 @@ from modules.claim_extractor import extract_claims, local_claims
 from modules.claim_verifier import verify_claim
 
 
-def verify_answer(answer, retriever, verifier, generation_evidence=None, llm=None, k=5):
+def verify_answer(answer, retriever, verifier, generation_evidence=None, llm=None, k=5, progress_callback=None, scheme_id=None):
     """Return a serializable report; retrieval/model errors remain visible."""
     report = {
         "original_answer": answer,
@@ -19,6 +19,8 @@ def verify_answer(answer, retriever, verifier, generation_evidence=None, llm=Non
         report["extraction_error"] = "Answer is empty or malformed."
         report["status"] = "Invalid answer"
         return report
+    if progress_callback:
+        progress_callback('Extracting factual claims')
     try:
         items = extract_claims(answer, llm) if llm is not None else local_claims(answer)
     except Exception as exc:
@@ -27,8 +29,10 @@ def verify_answer(answer, retriever, verifier, generation_evidence=None, llm=Non
         return report
 
     supplied = generation_evidence or []
-    for item in items:
-        report["claims"].append(verify_claim(item, retriever, verifier, supplied, k=k))
+    for index, item in enumerate(items, start=1):
+        if progress_callback:
+            progress_callback(f'Verifying claim {index} of {len(items)}')
+        report["claims"].append(verify_claim(item, retriever, verifier, supplied, k=k, scheme_id=scheme_id))
     counts = Counter(row["label"] for row in report["claims"])
     report["summary"] = {
         "claim_count": len(report["claims"]),
